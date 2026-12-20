@@ -1,0 +1,133 @@
+/* Festive banner: a string of lights over the hills of Lake Kivu at night */
+.festive {
+  position: relative;
+  overflow: hidden;
+  padding: 32px 56px 14px;
+  color: #fff;
+  background: #0b2f4d url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='44' viewBox='0 0 1200 44' preserveAspectRatio='none'%3E%3Cpath d='M0 44V28C90 28 130 8 230 8S380 30 480 30S640 14 730 14S850 26 910 26S1010 4 1080 4S1160 28 1200 28V44Z' fill='%2312466b'/%3E%3Cpath d='M0 44V36C100 36 170 24 280 24S460 38 580 38S760 26 860 26S1080 36 1200 36V44Z' fill='%23175a80'/%3E%3C/svg%3E") center bottom / 100% 44px no-repeat;
+}
+
+.festive[hidden] {
+  display: none;
+}
+
+.festive-lights,
+.festive-lights::before,
+.festive-lights::after {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 30px;
+  background-repeat: repeat-x;
+  background-position: center top;
+  pointer-events: none;
+}
+
+.festive-lights {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='30' viewBox='0 0 240 30'%3E%3Cpath d='M0 3Q60 15 120 3Q180 15 240 3' fill='none' stroke='%238fc9de' stroke-width='1.2'/%3E%3Crect x='28.5' y='6.5' width='3' height='4' fill='%238fc9de'/%3E%3Cellipse cx='30' cy='15.5' rx='3.2' ry='5' fill='%23ffc857'/%3E%3Crect x='88.5' y='6.5' width='3' height='4' fill='%238fc9de'/%3E%3Cellipse cx='90' cy='15.5' rx='3.2' ry='5' fill='%23ff6b57'/%3E%3Crect x='148.5' y='6.5' width='3' height='4' fill='%238fc9de'/%3E%3Cellipse cx='150' cy='15.5' rx='3.2' ry='5' fill='%23fff3d1'/%3E%3Crect x='208.5' y='6.5' width='3' height='4' fill='%238fc9de'/%3E%3Cellipse cx='210' cy='15.5' rx='3.2' ry='5' fill='%235fd6ee'/%3E%3C/svg%3E");
+}
+
+.festive-lights::before,
+.festive-lights::after {
+  content: "";
+  animation: festiveGlow 3.6s ease-in-out infinite;
+}
+
+.festive-lights::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='30' viewBox='0 0 240 30'%3E%3Ccircle cx='30' cy='15.5' r='8' fill='%23ffc857' opacity='.28'/%3E%3Crect x='28.5' y='6.5' width='3' height='4' fill='%238fc9de'/%3E%3Cellipse cx='30' cy='15.5' rx='3.2' ry='5' fill='%23ffc857'/%3E%3Ccircle cx='150' cy='15.5' r='8' fill='%23fff3d1' opacity='.28'/%3E%3Crect x='148.5' y='6.5' width='3' height='4' fill='%238fc9de'/%3E%3Cellipse cx='150' cy='15.5' rx='3.2' ry='5' fill='%23fff3d1'/%3E%3C/svg%3E");
+}
+
+.festive-lights::after {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='30' viewBox='0 0 240 30'%3E%3Ccircle cx='90' cy='15.5' r='8' fill='%23ff6b57' opacity='.28'/%3E%3Crect x='88.5' y='6.5' width='3' height='4' fill='%238fc9de'/%3E%3Cellipse cx='90' cy='15.5' rx='3.2' ry='5' fill='%23ff6b57'/%3E%3Ccircle cx='210' cy='15.5' r='8' fill='%235fd6ee' opacity='.28'/%3E%3Crect x='208.5' y='6.5' width='3' height='4' fill='%238fc9de'/%3E%3Cellipse cx='210' cy='15.5' rx='3.2' ry='5' fill='%235fd6ee'/%3E%3C/svg%3E");
+  animation-delay: -1.8s;
+}
+
+@keyframes festiveGlow {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.festive-body {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px 24px;
+}
+
+.festive-text {
+  margin: 0;
+  color: #fff;
+  font-size: 18px;
+  line-height: 1.35;
+  text-align: center;
+}
+
+.festive-text strong {
+  color: #ffd98a;
+  font-weight: 600;
+}
+
+.festive-link {
+  color: #fff;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  white-space: nowrap;
+}
+
+.festive-link:hover {
+  color: #ffd98a;
+}
+
+.festive-close {
+  position: absolute;
+  right: 8px;
+  bottom: 6px;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #fff;
+  font-size: 28px;
+  line-height: 1;
+}
+
+.festive-close:hover {
+  color: #ffd98a;
+}
+
+.festive-link:focus-visible,
+.festive-close:focus-visible {
+  outline: 2px solid #ffd98a;
+  outline-offset: 2px;
+}
+
+@media (max-width: 767px) {
+  .festive {
+    padding: 32px 48px 12px;
+  }
+
+  .festive-text {
+    font-size: 16px;
+  }
+
+  .festive-text strong,
+  .festive-text span {
+    display: block;
+  }
+
+  .festive-close {
+    right: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .festive-lights::before,
+  .festive-lights::after {
+    animation: none;
+  }
+}

@@ -323,6 +323,8 @@
         </div>
     </header>
 
+    @include('frontend.includes.festive')
+
 
     <div class="container-fluid">
         {{-- @show --}}
