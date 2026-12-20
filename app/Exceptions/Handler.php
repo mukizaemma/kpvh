@@ -3,6 +3,9 @@
 namespace App\Exceptions;
 
 use Illuminate\Foundation\Exceptions\Handler as ExceptionHandler;
+use App\Support\SiteTracker;
+use Illuminate\Http\Request;
+use Symfony\Component\HttpKernel\Exception\HttpException;
 use Throwable;
 
 class Handler extends ExceptionHandler
@@ -25,6 +28,19 @@ class Handler extends ExceptionHandler
     {
         $this->reportable(function (Throwable $e) {
             //
+        });
+
+        // A booking form left open too long: keep what the guest typed and let them resend it.
+        $this->renderable(function (HttpException $e, Request $request) {
+            if ($e->getStatusCode() !== 419 || ! $request->routeIs('bookNow')) {
+                return null;
+            }
+
+            app(SiteTracker::class)->bookingFailed($request, ['The page was open too long and expired.']);
+
+            return redirect()->route('connect')->withInput($request->except('_token'))->withErrors([
+                'booking' => 'The page was open for a long time. Please check your details and send them again.',
+            ]);
         });
     }
 }

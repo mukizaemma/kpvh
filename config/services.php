@@ -31,4 +31,11 @@ return [
         'region' => env('AWS_DEFAULT_REGION', 'us-east-1'),
     ],
 
+    // Booking emails are sent only when the key is set. The "from" address must
+    // belong to a domain verified in Resend.
+    'resend' => [
+        'key' => env('RESEND_API_KEY'),
+        'from' => env('RESEND_FROM', 'Kivu Peace View Hotel <bookings@kivupeaceviewhotel.com>'),
+    ],
+
 ];

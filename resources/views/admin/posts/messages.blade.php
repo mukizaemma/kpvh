@@ -47,7 +47,7 @@
         @forelse($reservations as $reservation)
         <tr>
             <td>{{ $reservation->created_at->format('Y-m-d H:i') }}</td>
-            <td>{{ $reservation->names }}</td>
+            <td>{{ $reservation->names }}<br><small>{{ $reservation->reference }}</small></td>
             <td>{{ $reservation->phone ?: '—' }}</td>
             <td>{{ $reservation->email ?: '—' }}</td>
             <td>{{ $reservation->room?->title ?? '—' }}</td>
@@ -58,7 +58,17 @@
                 {{ $reservation->nights ?: '—' }} nights, {{ $reservation->guests ?: '—' }} guests
             </td>
             <td>{{ $reservation->message ?: '—' }}</td>
-            <td>{{ $reservation->status }}<br><small>{{ $reservation->channel ?: 'Website' }}</small></td>
+            <td>
+                <form action="{{ route('updateReservationStatus', $reservation->id) }}" method="POST">
+                    @csrf
+                    <select name="status" class="form-select form-select-sm" style="min-width: 120px;" onchange="this.form.submit()" aria-label="Status for {{ $reservation->names }}">
+                        @foreach (['Pending', 'Confirmed', 'Cancelled', 'No Show', 'Scam'] as $status)
+                            <option @selected(strcasecmp($reservation->status, $status) === 0)>{{ $status }}</option>
+                        @endforeach
+                    </select>
+                </form>
+                <small>{{ $reservation->channel ?: 'Website' }}@if ($reservation->token){{ $reservation->whatsapp_opened_at ? ', WhatsApp opened' : ', not sent yet' }}@endif</small>
+            </td>
             <td>
                 @if($reservation->guestWhatsappLink())
                     <a href="{{ $reservation->guestWhatsappLink() }}" target="_blank" rel="noopener" class="btn btn-success btn-sm mb-1">WhatsApp</a>

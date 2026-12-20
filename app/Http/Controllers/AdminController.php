@@ -17,6 +17,8 @@ use Illuminate\Support\Str;
 use App\Mail\CommentApprovalNotification;
 use App\Models\BlogComment;
 use App\Models\Reservation;
+use App\Support\BookingMailer;
+use Illuminate\Validation\Rule;
 
 class AdminController extends Controller
 {
@@ -220,6 +222,22 @@ class AdminController extends Controller
     }
 
     
+    public function updateReservationStatus(Request $request, BookingMailer $mailer, $id)
+    {
+        $status = $request->validate([
+            'status' => ['required', Rule::in(['Pending', 'Confirmed', 'Cancelled', 'No Show', 'Scam'])],
+        ])['status'];
+
+        $reservation = Reservation::findOrFail($id);
+        $changed = $reservation->status !== $status;
+        $reservation->update(['status' => $status]);
+
+        $emailed = $changed && in_array($status, ['Confirmed', 'Cancelled'], true)
+            && $mailer->toGuest($reservation, $status === 'Confirmed' ? 'confirmed' : 'declined');
+
+        return back()->with('success', "Reservation marked as $status.".($emailed ? ' The guest was emailed.' : ''));
+    }
+
     public function deleteReservation($id)
     {
         $reservation = Reservation::find($id); 

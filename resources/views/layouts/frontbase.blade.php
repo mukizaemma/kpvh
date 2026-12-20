@@ -1,14 +1,14 @@
 <!doctype html>
-<html class="no-js" lang="zxx">
+<html class="no-js" lang="en">
 <base href="/public">
 <head>
     <meta charset="utf-8">
     <meta http-equiv="x-ua-compatible" content="ie=edge">
-    <title>{{ $setting->company ?? '' }}</title>
+    <title>@hasSection('title')@yield('title') | @endif{{ $setting->company ?? 'Kivu Peace View Hotel' }}</title>
     <meta name="author" content="KPVH">
     <meta name="description" content="Kivu Peace View Hotel is the best destination to make your stay memorable in Rubavu.">
     <meta name="keywords" content="{{ $setting->keywords ?? '' }} ">
-    <meta name="robots" content="KIvu Peace View Hotel">
+    <meta name="robots" content="@yield('robots', 'index, follow')">
 
     <!-- Mobile Specific Metas -->
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
@@ -59,24 +59,13 @@
 
     <!-- Theme Custom CSS -->
     <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="{{ asset('assets/css/site.css') }}?v={{ filemtime(public_path('assets/css/site.css')) }}">
 
 </head>
 
 <body>
 
-    @if (session('whatsapp_url'))
-        <script>
-            document.addEventListener("DOMContentLoaded", function () {
-                var whatsappUrl = @json(session('whatsapp_url'));
-                Swal.fire({
-                    icon: 'success',
-                    title: 'Booking saved',
-                    html: @json(session('success')).replace(/\n/g, '<br>') + '<br><br><a href="' + whatsappUrl + '" target="_blank" rel="noopener">Open WhatsApp with your booking</a>',
-                    confirmButtonColor: '#25D366'
-                });
-            });
-        </script>
-    @elseif (session('success'))
+    @if (session('success'))
         <script>
             document.addEventListener("DOMContentLoaded", function () {
                 Swal.fire({
@@ -113,158 +102,29 @@
     </div> --}}
 
 
-    <!--==============================
-     Preloader
-  ==============================-->
-    <div id="preloader" class="preloader ">
-        {{-- <button class="th-btn preloaderCls">Cancel Preloader </button> --}}
-        <div class="preloader-inner">
-            <img src="{{ asset('storage/images') . $setting->logo }}" alt="">
-        </div>
-
-        <div id="loader" class="th-preloader">
-            <div class="animation-preloader">
-                <div class="txt-loading">
-                    <span preloader-text="K" class="characters">K </span>
-
-                    <span preloader-text="P" class="characters">P </span>
-
-                    <span preloader-text="V" class="characters">V </span>
-
-                    <span preloader-text="H" class="characters">H </span>
-
-                </div>
+    <!-- Mobile menu -->
+    <div class="th-menu-wrapper onepage-nav">
+        <div class="th-menu-area">
+            <button type="button" class="th-menu-toggle" aria-label="Close menu"><i class="fal fa-times"></i></button>
+            <div class="mobile-logo">
+                <a href="{{ route('home') }}"><img src="{{ asset('storage/images') . $setting->logo }}" alt="{{ $setting->company ?? 'Kivu Peace View Hotel' }}"></a>
             </div>
-        </div>
-
-    </div> <!--==============================
-    Sidemenu
-============================== -->
-    <div class="sidemenu-wrapper sidemenu-info ">
-        <div class="sidemenu-content">
-            <button class="closeButton sideMenuCls"><i class="far fa-times"></i></button>
-            <div class="widget  ">
-                <div class="th-widget-about">
-                    <div class="about-logo">
-                        <a href="{{route('home')}}"><img src="{{ asset('storage/images') . $setting->logo }}" alt="KPVH"></a>
-                    </div>
-                    <p class="about-text">Discover Rubavu’s charm with a peaceful stay at Kivu Peace View Hotel.</p>
-                    <div class="th-social">
-                        <a href="https://www.facebook.com/"><i class="fab fa-facebook-f"></i></a>
-                        <a href="https://www.twitter.com/"><i class="fab fa-twitter"></i></a>
-                        <a href="https://www.linkedin.com/"><i class="fab fa-linkedin-in"></i></a>
-                        <a href="https://www.whatsapp.com/"><i class="fab fa-whatsapp"></i></a>
-                    </div>
-                </div>
-            </div>
-            <div class="widget  ">
-                <h3 class="widget_title">Recent Posts</h3>
-                <div class="recent-post-wrap">
-                    <div class="recent-post">
-                        <div class="media-img">
-                            <a href="blog-details.html"><img src="assets/img/blog/recent-post-1-1.jpg" alt="Blog Image"></a>
-                        </div>
-                        <div class="media-body">
-                            <div class="recent-post-meta">
-                                <a href="blog.html"><i class="far fa-calendar"></i>24 Jun , 2025</a>
-                            </div>
-                            <h4 class="post-title"><a class="text-inherit" href="blog-details.html">Where Vision Meets Concrete
-                                    Reality</a></h4>
-                        </div>
-                    </div>
-                    <div class="recent-post">
-                        <div class="media-img">
-                            <a href="blog-details.html"><img src="assets/img/blog/recent-post-1-2.jpg" alt="Blog Image"></a>
-                        </div>
-                        <div class="media-body">
-                            <div class="recent-post-meta">
-                                <a href="blog.html"><i class="far fa-calendar"></i>22 Jun , 2025</a>
-                            </div>
-                            <h4 class="post-title"><a class="text-inherit" href="blog-details.html">Raising the Bar in Construction.</a></h4>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="widget  ">
-                <h3 class="widget_title">Get In Touch</h3>
-                <div class="th-widget-contact">
-                    <div class="info-box_text">
-                        <div class="icon">
-                            <img src="assets/img/icon/phone.svg" alt="img">
-                        </div>
-                        <div class="details">
-                            <p><a href="tel:{{ $setting->phone ?? '' }}" class="info-box_link">{{ $setting->phone ?? '' }}</a></p>
-                            <p><a href="tel:{{ $setting->phone1 ?? '' }}" class="info-box_link">{{ $setting->phone1 ?? '' }}</a></p>
-                        </div>
-                    </div>
-                    <div class="info-box_text">
-                        <div class="icon">
-                            <img src="assets/img/icon/envelope.svg" alt="img">
-                        </div>
-                        <div class="details">
-                            <p><a href="mailto:{{ $setting->email ?? '' }}" class="info-box_link">{{ $setting->phone ?? '' }}</a></p>
-                            {{-- <p><a href="mailto:support24@KPVH.com" class="info-box_link">support24@KPVH.com</a></p> --}}
-                        </div>
-                    </div>
-                    <div class="info-box_text">
-                        <div class="icon"><img src="assets/img/icon/location-dot.svg" alt="img"></div>
-                        <div class="details">
-                            <p>{{ $setting->location ?? '' }}</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
+            <nav class="th-mobile-menu" aria-label="Mobile">
+                <ul>
+                    <li><a href="{{ route('home') }}">Home</a></li>
+                    <li><a href="{{ route('rooms') }}">Rooms</a></li>
+                    <li><a href="{{ route('facilities') }}">Facilities</a></li>
+                    <li><a href="{{ route('promotions') }}">Promotions</a></li>
+                    <li><a href="{{ route('gallery') }}">Gallery</a></li>
+                    <li><a href="{{ route('blogs') }}">Articles</a></li>
+                    <li><a href="{{ route('about') }}">About us</a></li>
+                    <li><a href="{{ route('connect') }}">Book and contact</a></li>
+                    <li><a href="{{ route('booking.find') }}">My booking</a></li>
+                </ul>
+            </nav>
         </div>
     </div>
-    <div class="popup-search-box">
-        <button class="searchClose"><i class="fal fa-times"></i></button>
-        <form action="#">
-            <input type="text" placeholder="What are you looking for?">
-            <button type="submit"><i class="fal fa-search"></i></button>
-        </form>
-    </div><!--==============================
-    Mobile Menu
-  ============================== -->
-    <div class="th-menu-wrapper onepage-nav">
-        <div class="th-menu-area text-center">
-            <button class="th-menu-toggle"><i class="fal fa-times"></i></button>
-            <div class="mobile-logo">
-                <a href="{{route('home')}}"><img src="{{ asset('storage/images') . $setting->logo }}" alt="KPVH"></a>
-            </div>
-            <div class="th-mobile-menu">
-                <ul>
-                    <li class="menu-item-has-children mega-menu-wrap">
-                        <a class="active" href="{{route('home')}}">Home</a>
 
-                    </li>
-
-                    <li class="menu-item-has-children">
-                        <a href="#">Accommodation</a>
-                        <ul class="sub-menu">
-                            <li><a href="service.html">Services</a></li>
-                        </ul>
-                    </li>
-                    <li class="menu-item-has-children">
-                        <a href="#">Hotel Facilities</a>
-                        <ul class="sub-menu">
-                            <li><a href="activities.html">activities</a></li>
-                        </ul>
-                    </li>
-                    <li>
-                        <a href="contact.html">Articles</a>
-                    </li>
-                    <li>
-                        <a href="contact.html">Gallery</a>
-                    </li>
-                    <li>
-                        <a href="contact.html">Contact us</a>
-                    </li>
-                </ul>
-            </div>
-        </div>
-    </div> <!--==============================
-	Header Area
-==============================-->
     <header class="th-header header-layout7">
         <div class="sticky-wrapper">
             <!-- Main Menu Area -->
@@ -302,7 +162,6 @@
                                     </li>
                                     <li><a href="{{ route('promotions') }}">Promotions</a></li>
                                     <li><a href="{{ route('blogs') }}">Articles</a></li>
-                                    <li>
                                     <li><a href="{{ route('gallery') }}">Gallery</a></li>
                                     <li><a href="{{ route('about') }}">About Us</a></li>
                                     <li>
@@ -313,8 +172,9 @@
                         </div>
                         <div class="col-auto">
                             <div class="header-right-button">
-                                <a href="#" class="simple-btn sideMenuToggler d-none d-xl-block"><img src="assets/img/icon/menu2.svg" alt=""></a>
-                                <button type="button" class="th-menu-toggle d-block d-xl-none"><i class="far fa-bars"></i></button>
+                                <a href="{{ route('booking.find') }}" class="kp-header-link d-none d-xl-inline-block">My booking</a>
+                                <a href="{{ route('connect') }}" class="th-btn style3 d-none d-md-inline-flex">Book now</a>
+                                <button type="button" class="th-menu-toggle d-block d-xl-none" aria-label="Open menu"><i class="far fa-bars"></i></button>
                             </div>
                         </div>
                     </div>
@@ -326,10 +186,9 @@
     @include('frontend.includes.festive')
 
 
-    <div class="container-fluid">
-        {{-- @show --}}
+    <main class="kp-main">
         @yield('content')
-    </div>
+    </main>
     
     <!--==============================
 	Footer Area
@@ -342,17 +201,19 @@
                         <div class="widget footer-widget">
                             <div class="th-widget-about">
                                 <div class="about-logo">
-                                    <a href="{{route('home')}}"><img src="{{ asset('storage/images') . ($setting->logo2 ?? '') }}" alt="Kivu Peace View Hotel"></a>
+                                    <a href="{{route('home')}}"><img src="{{ asset('storage/images') . $setting->logo }}" alt="Kivu Peace View Hotel"></a>
                                 </div>
                                 <p class="about-text">Where Lake Kivu meets warm hospitality</p>
                                 <div class="th-social">
-                                    <a href="https://www.facebook.com/"><i class="fab fa-facebook-f"></i></a>
-                                    <a href="https://instagram.com/"><i class="fab fa-instagram"></i></a>
-                                    <a href="https://instagram.com/"><i class="fab fa-tiktok"></i></a>
+                                    @foreach (['facebook' => 'facebook-f', 'instagram' => 'instagram', 'tiktok' => 'tiktok', 'youtube' => 'youtube'] as $network => $icon)
+                                        @if (filled($setting->$network ?? null))
+                                            <a href="{{ $setting->$network }}" target="_blank" rel="noopener" aria-label="{{ ucfirst($network) }}"><i class="fab fa-{{ $icon }}"></i></a>
+                                        @endif
+                                    @endforeach
                                 </div>
 
-                                <div class="destination-btn text-center mt-60">
-                                    <a href="{{ route('connect') }}" class="th-btn style3 th-icon">Book Your Stay Now</a>
+                                <div class="destination-btn mt-4">
+                                    <a href="{{ route('connect') }}" class="th-btn style2 th-icon">Book Your Stay Now</a>
                                 </div>
                             </div>
                         </div>
@@ -367,6 +228,7 @@
                                     <li><a href="{{ route('rooms') }}">Our Rooms</a></li>
                                     <li><a href="{{ route('facilities') }}">Hotel Facilities</a></li>
                                     <li><a href="{{ route('promotions') }}">Upcoming Activities</a></li>
+                                    <li><a href="{{ route('booking.find') }}">Change or Cancel a Booking</a></li>
                                     <li><a href="{{ route('terms') }}">Our Terms & Conditions</a></li>
                                 </ul>
                             </div>
@@ -406,7 +268,7 @@
                     <div class="col-md-6 col-xl-auto">
                         <div class="widget footer-widget">
                             <h3 class="widget_title">Our Location</h3>
-                           <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3988.05495157978!2d29.26653097496646!3d-1.7035254982807158!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x19dd0546072d473f%3A0x2ede93179b2816df!2sKivu%20Peace%20View%20Hotel%2FGisenyi!5e0!3m2!1sen!2srw!4v1763106165245!5m2!1sen!2srw" height="200" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                           <iframe title="Map to Kivu Peace View Hotel" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3988.05495157978!2d29.26653097496646!3d-1.7035254982807158!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x19dd0546072d473f%3A0x2ede93179b2816df!2sKivu%20Peace%20View%20Hotel%2FGisenyi!5e0!3m2!1sen!2srw!4v1763106165245!5m2!1sen!2srw" height="200" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
                         </div>
                     </div> 
                 </div>
@@ -444,89 +306,6 @@
             </path>
         </svg>
     </div>
-    <!--==============================
-modal Area  
-==============================-->
-    <div id="login-form" class="popup-login-register mfp-hide">
-        <ul class="nav" id="pills-tab" role="tablist">
-            <li class="nav-item" role="presentation">
-                <button class="nav-menu" id="pills-home-tab" data-bs-toggle="pill" data-bs-target="#pills-home" type="button" role="tab" aria-controls="pills-home" aria-selected="false">Login</button>
-            </li>
-            <li class="nav-item" role="presentation">
-                <button class="nav-menu active" id="pills-profile-tab" data-bs-toggle="pill" data-bs-target="#pills-profile" type="button" role="tab" aria-controls="pills-profile" aria-selected="true">Register</button>
-            </li>
-        </ul>
-        <div class="tab-content" id="pills-tabContent">
-            <div class="tab-pane fade" id="pills-home" role="tabpanel" aria-labelledby="pills-home-tab">
-                <h3 class="box-title mb-30">Sign in to your account</h3>
-                <div class="th-login-form">
-                    <form action="mail.php" method="POST" class="login-form ajax-contact">
-                        <div class="row">
-                            <div class="form-group col-12">
-                                <label>Username or email</label>
-                                <input type="text" class="form-control" name="email" id="email" required="required">
-                            </div>
-                            <div class="form-group col-12">
-                                <label>Password</label>
-                                <input type="password" class="form-control" name="pasword" id="pasword" required="required">
-                            </div>
-
-                            <div class="form-btn mb-20 col-12">
-                                <button class="th-btn btn-fw th-radius2 ">Send Message</button>
-                            </div>
-                        </div>
-                        <div id="forgot_url">
-                            <a href="my-account.html">Forgot password?</a>
-                        </div>
-                        <p class="form-messages mb-0 mt-3"></p>
-                    </form>
-                </div>
-            </div>
-            <div class="tab-pane fade active show" id="pills-profile" role="tabpanel" aria-labelledby="pills-profile-tab">
-                <h3 class="th-form-title mb-30">Sign in to your account</h3>
-                <form action="mail.php" method="POST" class="login-form ajax-contact">
-                    <div class="row">
-                        <div class="form-group col-12">
-                            <label>Username*</label>
-                            <input type="text" class="form-control" name="usename" id="usename" required="required">
-                        </div>
-                        <div class="form-group col-12">
-                            <label>First name*</label>
-                            <input type="text" class="form-control" name="firstname" id="firstname" required="required">
-                        </div>
-                        <div class="form-group col-12">
-                            <label>Last name*</label>
-                            <input type="text" class="form-control" name="lastname" id="lastname" required="required">
-                        </div>
-                        <div class="form-group col-12">
-                            <label for="new_email">Your email*</label>
-                            <input type="text" class="form-control" name="new_email" id="new_email" required="required">
-                        </div>
-                        <div class="form-group col-12">
-                            <label for="new_email_confirm">Confirm email*</label>
-                            <input type="text" class="form-control" name="new_email_confirm" id="new_email_confirm" required="required">
-                        </div>
-                        <div class="statement">
-                            <span class="register-notes">A password will be emailed to you.</span>
-                        </div>
-
-                        <div class="form-btn mt-20 col-12">
-                            <button class="th-btn btn-fw th-radius2 ">Sign up</button>
-                        </div>
-                    </div>
-                    <p class="form-messages mb-0 mt-3"></p>
-                </form>
-            </div>
-        </div>
-    </div>
-
-
-
-    <!--==============================
-    All Js File
-============================== -->
-    <!-- Jquery -->
-    <!-- Jquery -->
     <script src="assets/js/vendor/jquery-3.6.0.min.js"></script>
     <!-- Swiper Js -->
     <script src="assets/js/swiper-bundle.min.js"></script>
@@ -559,9 +338,24 @@ modal Area
     <script src="assets/js/main.js"></script>
         <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
-        <a href="https://wa.me/250788316330" target="_blank" class="whatsapp-float">
+    <script src="{{ asset('assets/js/booking.js') }}?v={{ filemtime(public_path('assets/js/booking.js')) }}"></script>
+    @guest
+        <script src="{{ asset('assets/js/track.js') }}?v={{ filemtime(public_path('assets/js/track.js')) }}" data-url="{{ route('track') }}" data-visit="{{ \App\Support\SiteTracker::visitId() }}" data-path="{{ request()->routeIs('booking.show') ? '/booking' : \Illuminate\Support\Str::limit('/'.trim(request()->path(), '/'), 180, '') }}"></script>
+    @endguest
+    @stack('scripts')
+
+    @php($whatsapp = 'https://wa.me/'.config('booking.whatsapp'))
+    <a href="{{ $whatsapp }}" target="_blank" rel="noopener" class="whatsapp-float" aria-label="Chat on WhatsApp">
         <i class="fab fa-whatsapp"></i>
     </a>
+
+    @unless (request()->routeIs('connect', 'booking.*'))
+        <nav class="kp-bar" aria-label="Quick actions">
+            <a href="tel:{{ preg_replace('/[^0-9+]/', '', $setting->phone ?? '') }}"><i class="fas fa-phone"></i> Call</a>
+            <a href="{{ $whatsapp }}" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+            <a href="{{ route('connect') }}" class="kp-bar-main">Book now</a>
+        </nav>
+    @endunless
 </body>
 
 </html>

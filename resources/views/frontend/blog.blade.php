@@ -15,7 +15,7 @@
 <!--==============================
 Tour Area
 ==============================-->
-<section class="tour-area3 position-relative bg-top-center overflow-hidden space " id="service-sec" style="width: 80%; margin: 20px auto;">
+<section class="tour-area3 position-relative bg-top-center overflow-hidden space " id="service-sec" >
     <div class="container">
         <div class="row">
             <!-- Main Content -->

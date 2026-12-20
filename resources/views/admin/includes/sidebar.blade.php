@@ -28,6 +28,7 @@
             <a href="{{ route('eventsPage') }}" class="nav-item nav-link"><i class="fas fas fa-calendar-alt me-2"></i>Events</a> 
             <a href="{{ route('getBlogs') }}" class="nav-item nav-link"><i class="fas fas fa-handshake me-2"></i>Articles</a> 
             <hr>
+            <a href="{{ route('insights') }}" class="nav-item nav-link"> <i class="fas fa-chart-bar me-2"></i>Visitors</a>
             <a href="{{ route('getMessages') }}" class="nav-item nav-link"> <i class="fas fa-briefcase me-2"></i>Requests</a>
             <a href="{{ route('setting') }}" class="nav-item nav-link"> <i class="fas fa-hashtag me-2"></i>Settings</a>
 

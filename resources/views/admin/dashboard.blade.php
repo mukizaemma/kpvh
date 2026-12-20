@@ -24,7 +24,7 @@
                             <i class="fa fa-chart-line fa-3x text-primary"></i>
                             <div class="ms-3">
                                 <p class="mb-2">Site Visitors</p>
-                                <h6 class="mb-0"><a href="https://analytics.google.com/analytics/web/#/p468682803/reports/intelligenthome" class="btn btn-dark" target="_blank">Google Analytics</a></h6>
+                                <h6 class="mb-0"><a href="{{ route('insights') }}" class="btn btn-primary mb-1">Visitors and bookings</a> <a href="https://analytics.google.com/analytics/web/#/p468682803/reports/intelligenthome" class="btn btn-dark" target="_blank">Google Analytics</a></h6>
                                 
                             </div>
                         </div>

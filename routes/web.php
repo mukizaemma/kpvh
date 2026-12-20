@@ -24,6 +24,9 @@ Route::middleware(['auth', 'admin'])->group(function () {
 
     Route::get('/getMessages', [App\Http\Controllers\AdminController::class, 'getMessages'])->name('getMessages');
     Route::get('/deleteReservation/{id}', [App\Http\Controllers\AdminController::class, 'deleteReservation'])->name('deleteReservation');
+    Route::get('/insights', [App\Http\Controllers\InsightsController::class, 'index'])->name('insights');
+    Route::post('/insights/attempts/{attempt}/contacted', [App\Http\Controllers\InsightsController::class, 'contacted'])->name('attemptContacted');
+    Route::post('/reservations/{id}/status', [App\Http\Controllers\AdminController::class, 'updateReservationStatus'])->name('updateReservationStatus');
 
     
     Route::get('/setting',[App\Http\Controllers\SettingsController::class,'setting'])->name('setting');
@@ -163,7 +166,7 @@ Route::get('/events', [App\Http\Controllers\HomeController::class, 'events'])->n
 Route::get('/tours', [App\Http\Controllers\HomeController::class, 'tours'])->name('tours');
 Route::get('/tour/{slug}', [App\Http\Controllers\HomeController::class, 'tour'])->name('tour');
 Route::get('/gallery', [App\Http\Controllers\HomeController::class, 'gallery'])->name('gallery');
-Route::get('/contact', [App\Http\Controllers\HomeController::class, 'contact'])->name('contact');
+Route::redirect('/contact', '/connect')->name('contact');
 Route::get('/promotions', [App\Http\Controllers\HomeController::class, 'promotions'])->name('promotions');
 Route::get('/promotions/{slug}', [App\Http\Controllers\HomeController::class, 'promotion'])->name('promotion');
 Route::get('/facilities', [App\Http\Controllers\HomeController::class, 'facilities'])->name('facilities');
@@ -179,6 +182,19 @@ Route::post('/subscribe', [App\Http\Controllers\HomeController::class, 'subscrib
 
 Route::post('/sendMessage', [App\Http\Controllers\HomeController::class, 'sendMessage'])->name('sendMessage');
 Route::post('/sendComment', [App\Http\Controllers\HomeController::class, 'sendComment'])->name('sendComment');
-Route::post('/book-now', [App\Http\Controllers\HomeController::class, 'bookNow'])->name('bookNow');
+
+// Bookings: guests manage them with a private link and their email, no login.
+Route::controller(App\Http\Controllers\BookingController::class)->group(function () {
+    Route::get('/my-booking', 'find')->name('booking.find');
+    Route::get('/booking/{token}', 'show')->name('booking.show');
+    Route::middleware('throttle:10,1')->group(function () {
+        Route::post('/book-now', 'store')->name('bookNow');
+        Route::post('/my-booking', 'lookup')->name('booking.lookup');
+        Route::post('/booking/{token}/verify', 'verify')->name('booking.verify');
+        Route::put('/booking/{token}', 'update')->name('booking.update');
+        Route::post('/booking/{token}/cancel', 'cancel')->name('booking.cancel');
+    });
+});
+
 Route::post('/testimony', [App\Http\Controllers\HomeController::class, 'testimony'])->name('testimony');
 

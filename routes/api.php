@@ -17,3 +17,9 @@ use Illuminate\Support\Facades\Route;
 Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
     return $request->user();
 });
+
+// Visits and booking steps sent by public/assets/js/track.js
+Route::post('/track', App\Http\Controllers\TrackController::class)
+    ->withoutMiddleware(Illuminate\Routing\Middleware\ThrottleRequests::class.':api')
+    ->middleware('throttle:240,1')
+    ->name('track');

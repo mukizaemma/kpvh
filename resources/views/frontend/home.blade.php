@@ -9,25 +9,16 @@ Hero Area
 @include('frontend.includes.slide')
 
 
-    <section class="category-area7 space space-extra-bottom">
-        <div class="container">
-            <div class="row justify-content-xl-between justify-content-center align-items-end">
-
-            </div>
-        </div>
-    </section>
-
-
     <!--==============================
 About Area  
 ==============================-->
-    <div class="about-area position-relative overflow-hidden space-bottom mt-50" id="about-sec">
+    <div class="about-area position-relative overflow-hidden kp-section" id="about-sec">
         <div class="container">
             <div class="row gy-4">
                 <div class="col-xl-6">
                     <div class="img-box10">
                         <div class="img1">
-                            <img src="{{ asset('storage/images/about') . $about->image1 }}" alt="About" style="max-height: 450px">
+                            <img loading="lazy" src="{{ asset('storage/images/about') . $about->image1 }}" alt="About">
                         </div>
                         {{-- <div class="about-shape2"></div> --}}
                     </div>
@@ -47,66 +38,19 @@ About Area
         </div>
     </div>
 
-        <!--==============================
-Rooms Area  
-==============================-->
-
-    <section class="tour-area position-relative bg-top-center overflow-hidden space" id="service-sec" data-bg-src="assets/img/bg/tour_bg_1.jpg">
+    <section class="kp-section bg-smoke">
         <div class="container">
-            <div class="row justify-content-center">
-                <div class="col-lg-8">
-                    <div class="title-area text-center">
-                        <h2 class="sec-title">Our Rooms</h2>
-                    </div>
-                </div>
+            <div class="kp-head">
+                <h2 class="sec-title">Our rooms</h2>
+                <a href="{{ route('rooms') }}">See all rooms</a>
             </div>
-
-            <div class="tab-content" id="nav-tabContent">
-                <div class="tab-pane fade active show" id="nav-step1" role="tabpanel">
-                <div class="slider-area tour-slider slider-drag-wrap">
-                    <div class="swiper th-slider has-shadow"
-                        data-slider-options='{"breakpoints":{"0":{"slidesPerView":1},"576":{"slidesPerView":"1"},"768":{"slidesPerView":"2"},"992":{"slidesPerView":"3"},"1200":{"slidesPerView":"3"},"1400":{"slidesPerView":"4"}}}'>
-                        
-                        <div class="swiper-wrapper">
-                            @foreach($rooms as $room)
-                                <div class="swiper-slide">
-                                    <div class="tour-box th-ani gsap-cursor">
-                                        <div class="tour-box_img global-img">
-                                            <img src="{{ asset('storage/images/rooms/' . $room->image) }}" alt="{{ $room->title }}" height="200px">
-                                        </div>
-                                        <div class="tour-content">
-                                            <h3 class="box-title">
-                                                <a href="{{ route('room',['slug'=>$room->slug]) }}">{{ $room->title }}</a>
-                                            </h3>
-
-                                            {{-- <p class="text-sm text-gray-600 mb-2">
-                                                {!! \Illuminate\Support\Str::limit($room->description, 100) !!}
-                                            </p> --}}
-
-                                            <h4 class="tour-box_price">
-                                                <span class="currency">${{ number_format($room->price, 2) }}</span>/Night
-                                            </h4>
-
-                                            <div class="tour-action">
-                                                <span><i class="fa-light fa-bed"></i> {{ $room->beds ?? '1' }} Beds</span>
-                                                <a href="{{ route('room',['slug'=>$room->slug]) }}" class="th-btn style4 th-icon">View Details</a>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            @endforeach
-                        </div>
-
-                        <div class="slider-pagination"></div>
-                    </div>
-                </div>
-
-                </div>
-
+            <div class="kp-grid">
+                @each('frontend.partials.room-card', $rooms, 'room')
             </div>
         </div>
     </section>
-    <div class=" space-bottom">
+
+    <div class="kp-section">
         <div class="container">
             <div class="row gy-4 align-items-center flex-row-reverse">
                 <div class="col-lg-6">
@@ -176,7 +120,7 @@ Rooms Area
                 <div class="col-lg-6">
                     <div class="img-box11">
                         <div class="img1">
-                            <img src="{{ asset('storage/images/about') . $about->image2 }}" alt="About">
+                            <img loading="lazy" src="{{ asset('storage/images/about') . $about->image2 }}" alt="About">
                         </div>
                     </div>
                 </div>
@@ -186,63 +130,23 @@ Rooms Area
     </div>
 
 
-        <!--==============================
-Facilities Area  
-==============================-->
-
-    <section class="position-relative bg-smoke overflow-hidden space" id="destination-sec">
+    <section class="kp-section bg-smoke">
         <div class="container">
-            <h2 class="box-title text-center text-dark">Hotel Facilities </h2>
-            <div class="row">
-                <div class="col-12">
-                    <div class="tab-content" id="nav-tabContent">
-                        <div class="tab-pane fade active show" id="tab-grid" role="tabpanel" aria-labelledby="tab-destination-grid">
-                            <div class="row gy-30">
-
-                                @foreach ($facilities as $facility)
-                                <div class="col-xxl-4 col-xl-4 col-sm-12">
-                                    <div class="tour-box th-ani">
-                                        <div class="tour-box_img global-img">
-                                            <img src="{{ asset('storage/images/facilities/' .$facility->image) }}" alt="image" style="height: 300px !important;">
-                                        </div>
-                                        <div class="tour-content">
-                                        <div class="flex items-center justify-between">
-                                                <h3 class="box-title">
-                                                    <a href="{{ route('facility',['slug'=>$facility->slug]) }}">{{ $facility->title }}</a>
-                                                </h3>
-                                            </div>
-                                            <div class="tour-rating">
-                                              <p>{{ \Illuminate\Support\Str::limit(strip_tags($facility->description), 150) }}</p>
-                                            </div>
-                                            <div class="tour-action">
-                                                <a href="{{route('facility',['slug'=>$facility->slug])}}" class="th-btn style4 th-icon">View Details</a>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                                @endforeach
-
-
-                            <div class="destination-btn text-center mt-60">
-                                <a href="{{ route('facilities') }}" class="th-btn style3 th-icon">View All</a>
-                            </div>
-
-                            </div>
-                        </div>
-
-                    </div>
-
-                </div>
-
+            <div class="kp-head">
+                <h2 class="sec-title">Hotel facilities</h2>
+                <a href="{{ route('facilities') }}">See all facilities</a>
+            </div>
+            <div class="kp-grid">
+                @each('frontend.partials.facility-card', $facilities, 'facility')
             </div>
         </div>
-
     </section>
 
         <!--==============================
 Blog Area  
 ==============================-->
-    <section class=" overflow-hidden space" id="blog-sec">
+    @if ($blogs->isNotEmpty())
+    <section class="overflow-hidden kp-section" id="blog-sec">
         <div class="container">
             <div class="mb-30 text-center text-md-start">
                 <div class="row align-items-center justify-content-between">
@@ -264,7 +168,7 @@ Blog Area
                             <div class="swiper-slide">
                                 <div class="blog-box style2 th-ani">
                                     <div class="blog-img global-img">
-                                        <img src="{{ asset('storage/images/blogs/' . $blog->image) }}" alt="{{ $blog->title }}">
+                                        <img loading="lazy" src="{{ asset('storage/images/blogs/' . $blog->image) }}" alt="{{ $blog->title }}">
                                     </div>
                                     <div class="blog-box_content">
                                         <div class="blog-meta">
@@ -291,6 +195,7 @@ Blog Area
             </div>
         </div>
     </section>
+    @endif
 
 
 @endsection
