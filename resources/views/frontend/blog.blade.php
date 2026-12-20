@@ -2,13 +2,13 @@
 @section('content')
 
 
-<div class="breadcumb-wrapper " data-bg-src="{{ asset('storage/images/blogs/' .$blog->image) }}" style="height: 550px; width: 80%; margin: 20px auto; background-image: url('{{ asset('storage/images/trips/' .$blog->image) }}'); background-size: cover; background-position: center;">
-    <div class="container bg-smoke">
-        <div class="breadcumb-content">
-            <!-- Optional static content -->
-        </div>
+@if ($blog->image)
+<div class="kp-detail pt-4">
+    <div class="container">
+        <img class="kp-detail-photo" src="{{ asset('storage/images/blogs/'.$blog->image) }}" alt="{{ $blog->title }}">
     </div>
 </div>
+@endif
 {{-- @endif --}}
 
 

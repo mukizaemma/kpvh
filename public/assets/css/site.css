@@ -6,6 +6,10 @@
   --kp-green: #137a46;
   --kp-red: #b3261e;
   --title-color: var(--kp-blue);
+  /* One motion for the whole site, also read by motion.js */
+  --kp-rise: 32px;
+  --kp-rise-time: 700ms;
+  --kp-ease: cubic-bezier(.22, .7, .25, 1);
 }
 
 .kp-main { display: block; overflow-x: clip; }
@@ -178,6 +182,37 @@
   .kp-form .kp-fields { grid-template-columns: minmax(0, 1fr); }
 }
 
+/* Motion */
+.kp-wait { opacity: 0; }
+
+@media print {
+  .kp-wait { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Pages fade into each other, then the first screen moves up */
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .25s; }
+
+  .kp-hero-title, .kp-quick, .kp-main > :not(.kp-hero):first-child .container { animation: kp-rise var(--kp-rise-time) var(--kp-ease) backwards; }
+  .kp-hero-title { animation-delay: .1s; }
+  .kp-quick { animation-delay: .22s; }
+
+  .kp-card, .blog-box, .th-blog { transition: transform .35s var(--kp-ease), box-shadow .35s var(--kp-ease); }
+  .kp-photos a { display: block; overflow: hidden; border-radius: 10px; }
+  .kp-photos img { transition: transform .5s var(--kp-ease); }
+}
+
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .kp-card:hover, .blog-box:hover, .th-blog:hover { transform: translateY(-6px); box-shadow: 0 12px 28px rgba(11, 47, 77, .14); }
+  .kp-photos a:hover img { transform: scale(1.04); }
+}
+
+@keyframes kp-rise {
+  from { opacity: 0; translate: 0 var(--kp-rise); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .kp-card-img img { transition: none; }
+  .kp-card:hover .kp-card-img img { transform: none; }
 }

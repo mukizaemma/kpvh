@@ -338,6 +338,7 @@
     <script src="assets/js/main.js"></script>
         <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
+    <script src="{{ asset('assets/js/motion.js') }}?v={{ filemtime(public_path('assets/js/motion.js')) }}"></script>
     <script src="{{ asset('assets/js/booking.js') }}?v={{ filemtime(public_path('assets/js/booking.js')) }}"></script>
     @guest
         <script src="{{ asset('assets/js/track.js') }}?v={{ filemtime(public_path('assets/js/track.js')) }}" data-url="{{ route('track') }}" data-visit="{{ \App\Support\SiteTracker::visitId() }}" data-path="{{ request()->routeIs('booking.show') ? '/booking' : \Illuminate\Support\Str::limit('/'.trim(request()->path(), '/'), 180, '') }}"></script>
